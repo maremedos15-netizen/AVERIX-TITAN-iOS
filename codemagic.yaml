@@ -1,0 +1,15 @@
+
+workflows:
+  ios-test:
+    name: AVERIX TITAN iOS
+    max_build_duration: 30
+    environment:
+      xcode: latest
+    scripts:
+      - name: Find Xcode project
+        script: |
+          find . -name "*.xcodeproj"
+          find . -name "*.xcworkspace"
+      - name: Check Xcode
+        script: |
+          xcodebuild -version
