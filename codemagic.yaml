@@ -1,8 +1,9 @@
 
 workflows:
   ios-build:
-    name: AVERIX TITAN iOS Build
+    name: AVERIX TITAN iOS IPA
     max_build_duration: 60
+
     environment:
       xcode: latest
       cocoapods: default
@@ -25,5 +26,14 @@ workflows:
             CODE_SIGNING_ALLOWED=NO \
             build
 
+      - name: Package AVERIX TITAN IPA
+        script: |
+          set -e
+          cd "TITAN IPA/src"
+          rm -rf Payload
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/TITAN.app Payload/
+          zip -qry AVERIX_TITAN_AI.ipa Payload
+
     artifacts:
-      - "TITAN IPA/src/build/Build/Products/Release-iphoneos/*.app"
+      - "TITAN IPA/src/AVERIX_TITAN_AI.ipa"
