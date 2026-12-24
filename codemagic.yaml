@@ -5,17 +5,25 @@ workflows:
     max_build_duration: 60
     environment:
       xcode: latest
+      cocoapods: default
+
     scripts:
+      - name: Install CocoaPods dependencies
+        script: |
+          cd "TITAN IPA/src"
+          pod install --repo-update
+
       - name: Build TITAN iOS
         script: |
           cd "TITAN IPA/src"
           xcodebuild \
-            -project TITAN.xcodeproj \
+            -workspace TITAN.xcworkspace \
             -scheme TITAN \
             -configuration Release \
             -sdk iphoneos \
             -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO \
             build
+
     artifacts:
       - "TITAN IPA/src/build/Build/Products/Release-iphoneos/*.app"
