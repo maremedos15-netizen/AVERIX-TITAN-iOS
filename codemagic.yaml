@@ -1,15 +1,21 @@
 
 workflows:
-  ios-test:
-    name: AVERIX TITAN iOS
-    max_build_duration: 30
+  ios-build:
+    name: AVERIX TITAN iOS Build
+    max_build_duration: 60
     environment:
       xcode: latest
     scripts:
-      - name: Find Xcode project
+      - name: Build TITAN iOS
         script: |
-          find . -name "*.xcodeproj"
-          find . -name "*.xcworkspace"
-      - name: Check Xcode
-        script: |
-          xcodebuild -version
+          cd "TITAN IPA/src"
+          xcodebuild \
+            -project TITAN.xcodeproj \
+            -scheme TITAN \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+    artifacts:
+      - "TITAN IPA/src/build/Build/Products/Release-iphoneos/*.app"
